@@ -1,0 +1,37 @@
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 4%;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .logo{
+    width: max(10%,80px);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.navbar .logo:hover{
+    transform: scale(1.05);
+}
+
+.navbar .profile{
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ff6347;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(255, 99, 71, 0.3);
+}
+
+.navbar .profile:hover{
+    transform: scale(1.1);
+    box-shadow: 0 6px 15px rgba(255, 99, 71, 0.5);
+}

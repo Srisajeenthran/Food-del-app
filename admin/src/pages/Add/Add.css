@@ -1,0 +1,150 @@
+.add{
+    width: 70%;
+    margin-left: max(5vw,25px);
+    margin-top: 50px;
+    color: #333;
+    font-size: 16px;
+    animation: fadeIn 0.5s ease;
+}
+
+.add form{
+    gap: 25px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.add form > div > p{
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.add-img-upload{
+    width: 200px;
+    margin-bottom: 10px;
+}
+
+.add-img-upload p{
+    margin-bottom: 15px;
+}
+
+.add-img-upload label{
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.add-img-upload label:hover{
+    transform: scale(1.05);
+}
+
+.add-img-upload img{
+    width: 100%;
+    border-radius: 12px;
+    border: 3px dashed #ff6347;
+    padding: 10px;
+    transition: all 0.3s ease;
+}
+
+.add-img-upload label:hover img{
+    border-color: #ff4500;
+    box-shadow: 0 4px 15px rgba(255, 99, 71, 0.3);
+}
+
+.add-product-name, .add-product-description{
+    width: max(40%,320px);
+}
+
+.add-product-name input, .add-product-description textarea{
+    padding: 14px 18px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background: white;
+    font-family: Outfit;
+}
+
+.add-product-name input:focus, .add-product-description textarea:focus{
+    border-color: #ff6347;
+    box-shadow: 0 0 0 3px rgba(255, 99, 71, 0.1);
+    transform: translateY(-2px);
+}
+
+.add-product-description textarea{
+    resize: vertical;
+    min-height: 120px;
+}
+
+.add-category-price{
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.add-category, .add-price{
+    flex: 1;
+    min-width: 200px;
+}
+
+.add-category-price select, .add-category-price input{
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background: white;
+    cursor: pointer;
+    font-family: Outfit;
+}
+
+.add-category-price select:focus, .add-category-price input:focus{
+    border-color: #ff6347;
+    box-shadow: 0 0 0 3px rgba(255, 99, 71, 0.1);
+    transform: translateY(-2px);
+}
+
+.add-btn{
+    max-width: 200px;
+    border: none;
+    padding: 15px 40px;
+    background: linear-gradient(135deg, #ff6347 0%, #ff4500 100%);
+    color: white;
+    cursor: pointer;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(255, 99, 71, 0.3);
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.add-btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 99, 71, 0.5);
+}
+
+.add-btn:active{
+    transform: translateY(0);
+}
+
+.add-btn:disabled{
+    background: #ccc;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+@media (max-width: 900px) {
+    .add{
+        width: 90%;
+        margin-left: 5%;
+    }
+    .add form{
+        padding: 25px;
+    }
+}
