@@ -15,11 +15,31 @@ const port = 4000
 
 //middleware
 app.use(express.json())
+const allowedOrigins = [
+  "https://food-del-app-azure.vercel.app",
+  "http://localhost:5173",
+  "http://localhost:3000"
+];
+
 app.use(cors({
-  origin: ["https://your-frontend.vercel.app"],
-  methods: ["GET","POST","PUT","DELETE"],
+  origin: function (origin, callback) {
+    // allow requests with no origin (like Postman)
+    if (!origin) return callback(null, true);
+
+    if (allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    } else {
+      return callback(new Error("Not allowed by CORS"));
+    }
+  },
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization", "token"],
   credentials: true
 }));
+
+// ✅ ensure preflight requests are handled
+app.options("*", cors());
+
 
 //db connection
 connectDB();
