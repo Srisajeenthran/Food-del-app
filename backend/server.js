@@ -38,7 +38,13 @@ app.use(cors({
 }));
 
 // ✅ ensure preflight requests are handled
-app.options("*", cors());
+app.use((req, res, next) => {
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(204);
+  }
+  next();
+});
+
 
 
 //db connection
