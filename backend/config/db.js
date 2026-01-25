@@ -1,5 +1,12 @@
 import mongoose from "mongoose";
 
 export const connectDB = async () => {
-  await mongoose.connect("mongodb://127.0.0.1:27017/food_del").then(()=>console.log("DB connected"));
+  try {
+    const conn = await mongoose.connect(process.env.MONGO_URL);
+
+    console.log(`✅ DB connected: ${conn.connection.host}`);
+  } catch (error) {
+    console.error("❌ DB connection failed:", error.message);
+    process.exit(1);
+  }
 };
