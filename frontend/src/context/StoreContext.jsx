@@ -1,11 +1,11 @@
 import { createContext, useEffect, useState } from "react";
 import axios from "axios";
-import { url } from "../assets/assets"; // ✅ adjust path if needed
 
 export const StoreContext = createContext(null);
 
 const StoreContextProvider = (props) => {
   const [cartItems, setcartItems] = useState({});
+  const url = import.meta.env.VITE_API_URL;
   const [token, setToken] = useState("");
   const [food_list, setFoodList] = useState([]);
 
