@@ -13,7 +13,7 @@ const addFood = async (req, res) => {
       description: req.body.description,
       price: req.body.price,
       category: req.body.category,
-      image: req.file.path, // ✅ Cloudinary URL
+      image: req.file.path, // Cloudinary URL
     });
 
     await food.save();
@@ -23,6 +23,7 @@ const addFood = async (req, res) => {
     res.json({ success: false, message: "Error adding food" });
   }
 };
+
 
 // LIST FOOD
 const listFood = async (req, res) => {
