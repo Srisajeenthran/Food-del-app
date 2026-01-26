@@ -1,67 +1,49 @@
-import foodModel from "../models/foodModel.js";
-import cloudinary from "cloudinary";
+import Food from "../models/foodModel.js";
 
-// ADD FOOD
-const addFood = async (req, res) => {
+export const addFood = async (req, res) => {
   try {
-    if (!req.file) {
-      return res.json({ success: false, message: "Image is required" });
+    const { name, description, price, category } = req.body;
+
+    if (!name || !description || !price || !category) {
+      return res.status(400).json({ success: false, message: "All fields are required" });
     }
 
-    const food = new foodModel({
-      name: req.body.name,
-      description: req.body.description,
-      price: req.body.price,
-      category: req.body.category,
-      image: req.file.path, // Cloudinary URL
+    // const image = req.file ? req.file.path : null;
+    const image = req.file ? `/images/${req.file.filename}` : null;
+
+
+    const newFood = await Food.create({ name, description, price, category, image });
+
+    res.status(201).json({
+      success: true,
+      message: "Food item added successfully",
+      data: newFood,
     });
-
-    await food.save();
-    res.json({ success: true, message: "Food Added" });
   } catch (error) {
-    console.log(error);
-    res.json({ success: false, message: "Error adding food" });
+    console.error("Error in addFood:", error.message);
+    res.status(500).json({ success: false, message: "Server error" });
   }
 };
 
-
-// LIST FOOD
-const listFood = async (req, res) => {
+export const listFood = async (req, res) => {
   try {
-    const foods = await foodModel.find({});
-    res.json({ success: true, data: foods });
-  } catch (error) {
-    console.log(error);
-    res.json({ success: false, message: "Error fetching foods" });
+    const foods = await Food.find();
+    res.status(200).json({ success: true, data: foods });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ success: false, message: "Server error" });
   }
 };
 
-// REMOVE FOOD
-const removeFood = async (req, res) => {
+export const removeFood = async (req, res) => {
   try {
-    const food = await foodModel.findById(req.body.id);
+    const { id } = req.body;
+    if (!id) return res.status(400).json({ success: false, message: "ID required" });
 
-    if (!food) {
-      return res.json({ success: false, message: "Food not found" });
-    }
-
-    // 🔥 Delete image from Cloudinary
-    if (food.image) {
-      const publicId = food.image
-        .split("/")
-        .slice(-2)
-        .join("/")
-        .split(".")[0];
-
-      await cloudinary.v2.uploader.destroy(publicId);
-    }
-
-    await foodModel.findByIdAndDelete(req.body.id);
-    res.json({ success: true, message: "Food removed" });
-  } catch (error) {
-    console.log(error);
-    res.json({ success: false, message: "Error removing food" });
+    await Food.findByIdAndDelete(id);
+    res.status(200).json({ success: true, message: "Food item removed" });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ success: false, message: "Server error" });
   }
 };
-
-export { addFood, listFood, removeFood };
