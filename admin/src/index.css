@@ -1,57 +1,89 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
 
-*{
+/* ===== Reset & Base ===== */
+* {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  font-family: Outfit;
+  font-family: 'Outfit', sans-serif;
 }
 
-body{
+body {
   min-height: 100vh;
   background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
 }
 
-a{
+/* ===== Links ===== */
+a {
   text-decoration: none;
   color: inherit;
 }
 
-hr{
+/* ===== Horizontal rule ===== */
+hr {
   border: none;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #a9a9a9, transparent);
+  background: #eee;
   margin: 0;
 }
 
-.app-content{
-  display: flex;
-  min-height: calc(100vh - 80px);
+/* ===== Layout ===== */
+.app {
+  min-height: 100vh;
+  background: #fff;
 }
 
-.flex-col{
+.app-hr {
+  border: none;
+  height: 1px;
+  background: #eee;
+  margin: 0;
+}
+
+.app-content {
+  display: flex;
+  min-height: calc(100vh - 80px);
+  position: relative;
+}
+
+.app-page {
+  flex: 1;
+  padding: 20px;
+  overflow: auto;
+}
+
+/* ===== Utility Classes ===== */
+.flex-col {
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
 
-.cursor{
+.cursor {
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
-/* Smooth transitions */
-button, a, input, select, textarea, img {
+/* ===== Smooth Transitions ===== */
+button,
+a,
+input,
+select,
+textarea,
+img {
   transition: all 0.3s ease;
 }
 
-/* Better focus states */
-button:focus, input:focus, select:focus, textarea:focus {
+/* ===== Focus States ===== */
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
   outline: 2px solid #ff6347;
   outline-offset: 2px;
 }
 
-/* Custom scrollbar */
+/* ===== Custom Scrollbar ===== */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -71,47 +103,25 @@ button:focus, input:focus, select:focus, textarea:focus {
   background: #ff4500;
 }
 
+/* ===== Animations ===== */
 @keyframes fadeIn {
-  0%{
+  from {
     opacity: 0;
     transform: translateY(10px);
   }
-  100%{
+  to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
 @keyframes slideIn {
-  0%{
+  from {
     opacity: 0;
     transform: translateX(-20px);
   }
-  100%{
+  to {
     opacity: 1;
     transform: translateX(0);
   }
-}
-
-.app {
-  min-height: 100vh;
-  background: #fff;
-}
-
-.app-hr {
-  margin: 0;
-  border: none;
-  border-top: 1px solid #eee;
-}
-
-.app-content {
-  display: flex;
-  min-height: calc(100vh - 80px);
-  position: relative;
-}
-
-.app-page {
-  flex: 1;
-  padding: 20px;
-  overflow: auto;
 }
