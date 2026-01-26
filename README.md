@@ -106,14 +106,20 @@ npm install
 ```
 
 ### Step 3: Configure Backend
-Update the MongoDB connection string in `backend/config/db.js` with your MongoDB URI, or create a `.env` file in the `backend` directory:
+Create a `.env` file in the `backend` directory with the following variables:
 ```env
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret_key
+MONGO_URL=your_mongodb_connection_string
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+VERCEL_FRONTEND_URL=https://your-frontend.vercel.app
 PORT=4000
 ```
 
-**Note:** Currently, the database connection is configured in `backend/config/db.js`. You can modify it directly or implement environment variable support.
+**Note:** 
+- MongoDB connection string should be in the format: `mongodb+srv://username:password@cluster.mongodb.net/database?retryWrites=true&w=majority`
+- Cloudinary credentials can be obtained from [cloudinary.com](https://cloudinary.com) dashboard
+- VERCEL_FRONTEND_URL is optional but recommended for CORS configuration
 
 ### Step 4: Install Frontend Dependencies
 ```bash
@@ -247,10 +253,19 @@ Food Delivery App - Full Stack Development
 - Update the connection string in `backend/config/db.js` with your MongoDB URI.
 - The database will automatically create collections for users, foods, carts, and orders.
 
-### Image Uploads
-- Food images are uploaded to `backend/uploads/` directory.
-- Make sure this directory has write permissions.
-- Images are served at `/images/` endpoint.
+### Image Uploads (Cloudinary)
+- Food images are uploaded to **Cloudinary** cloud storage for persistent storage.
+- This ensures images persist even after server restarts (important for Render deployment).
+- **Setup Cloudinary:**
+  1. Sign up for a free account at [cloudinary.com](https://cloudinary.com)
+  2. Get your Cloud Name, API Key, and API Secret from the dashboard
+  3. Add these to your `.env` file:
+     ```
+     CLOUDINARY_CLOUD_NAME=your_cloud_name
+     CLOUDINARY_API_KEY=your_api_key
+     CLOUDINARY_API_SECRET=your_api_secret
+     ```
+- The application supports both Cloudinary URLs (new uploads) and local file paths (backward compatibility).
 
 ### Port Configuration
 - Backend: `http://localhost:4000`
@@ -272,9 +287,11 @@ If ports are in use, Vite will automatically use the next available port.
 - Verify Node.js version (v18+)
 
 ### Images not loading
-- Check if `backend/uploads/` directory exists
-- Verify file upload permissions
+- Verify Cloudinary credentials in `.env` file
+- Check if images are being uploaded to Cloudinary (check Cloudinary dashboard)
 - Ensure backend server is running
+- For old images stored locally, ensure `backend/uploads/` directory exists
+- Check browser console for CORS errors
 
 ---
 

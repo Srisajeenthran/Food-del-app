@@ -68,7 +68,7 @@ const List = () => {
           {list.map((item) => (
             <div key={item._id} className="list-table-format">
               <img
-                src={`${API_URL}/images/${item.image}`}
+                src={item.image && item.image.startsWith('http') ? item.image : `${API_URL}/images/${item.image}`}
                 alt={item.name}
               />
               <p>{item.name}</p>

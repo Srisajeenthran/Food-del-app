@@ -103,3 +103,15 @@
         display: none;
     }
 }
+.sidebar{
+  width: 18%;
+  min-height: calc(100vh - 80px);
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border-right: 2px solid #e0e0e0;
+  font-size: max(1vw,12px);
+  box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+
+  /* ✅ add these */
+  position: relative;
+  z-index: 10;
+}

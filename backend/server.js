@@ -18,7 +18,8 @@ app.use(express.json())
 const allowedOrigins = [
   "https://food-del-app-azure.vercel.app",
   "http://localhost:5173",
-  "http://localhost:3000"
+  "http://localhost:3000",
+  "http://localhost:5176"
 ];
 
 app.use(cors({

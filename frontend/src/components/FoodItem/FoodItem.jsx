@@ -11,7 +11,7 @@ const FoodItem = ({ id, name, price, description, image }) => {
       <div className="food-item-img-container">
         <img
           className="food-item-image"
-          src={`${import.meta.env.VITE_API_URL}/images/${image}`}
+          src={image && image.startsWith('http') ? image : `${import.meta.env.VITE_API_URL}/images/${image}`}
           alt={name}
         />
 

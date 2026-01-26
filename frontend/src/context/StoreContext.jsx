@@ -56,9 +56,10 @@ const StoreContextProvider = (props) => {
   };
 
   const fetchFoodList = async () => {
-    const response = await axios.get(`${url}/api/food/list`);
-    setFoodList(response.data.data);
-  };
+  const response = await axios.get(`${url}/api/food/list`);
+  setFoodList(response.data?.data || []); // ✅ safe fallback
+};
+
 
   const loadCartData = async (token) => {
     try {
