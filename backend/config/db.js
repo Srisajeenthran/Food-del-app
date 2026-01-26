@@ -2,13 +2,11 @@ import mongoose from "mongoose";
 
 export const connectDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URL, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
-    console.log("MongoDB connected");
-  } catch (err) {
-    console.error("DB connection failed:", err.message);
-    process.exit(1); // stop server if DB fails
+    const conn = await mongoose.connect(process.env.MONGO_URL);
+
+    console.log(`✅ DB connected: ${conn.connection.host}`);
+  } catch (error) {
+    console.error("❌ DB connection failed:", error.message);
+    process.exit(1);
   }
 };
